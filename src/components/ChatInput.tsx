@@ -37,15 +37,29 @@ export const ChatInput = ({
     }
   };
   return <div className="w-full max-w-[800px] mx-auto">
-      <div className="bg-[#2d2d2d] border border-[#444444] rounded-2xl p-3">
+      <div className="bg-white border border-[#0F3C4C]/20 rounded-2xl p-3 shadow-sm">
         <div className="flex items-start gap-3">
-          <button className="mt-1.5 text-[#888888] p-2 rounded-lg hover:bg-[#3a3a3a] hover:text-[#e0e0e0] transition-colors" title="Attach file">
-            <PlusIcon size={20} />
-          </button>
+        <button
+          className="mt-1.5 text-[#666] p-2 rounded-lg hover:bg-[#F3F4F6] hover:text-[#0F3C4C] transition-colors"
+          title="Attach file"
+        >
+          <PlusIcon size={20} />
+        </button>
+
           <textarea ref={textareaRef} className="flex-grow min-h-[24px] max-h-[250px] overflow-y-auto text-base leading-relaxed py-2 bg-transparent focus:outline-none placeholder:text-[#666666]" placeholder="Ask me anything..." value={message} onChange={e => setMessage(e.target.value)} onKeyDown={handleKeyDown} rows={1} />
-          <button className={`rounded-full w-10 h-10 flex items-center justify-center mt-1 transition-all ${!isButtonDisabled ? 'bg-[#4a90e2] hover:bg-[#3a7bc2] text-white' : 'bg-[#3a3a3a] text-[#666666] cursor-not-allowed'}`} title="Send message" disabled={isButtonDisabled} onClick={sendMessage}>
+          <button
+            className={`rounded-full w-10 h-10 flex items-center justify-center mt-1 transition-all ${
+              !isButtonDisabled
+                ? 'bg-[#00B386] hover:bg-[#00A074] text-white'
+                : 'bg-[#E5E7EB] text-[#9CA3AF] cursor-not-allowed'
+            }`}
+            title="Send message"
+            disabled={isButtonDisabled}
+            onClick={sendMessage}
+          >
             <SendIcon size={18} />
           </button>
+
         </div>
         <div className="flex justify-end items-center mt-2 gap-3 pl-12">
           <div className="model-selector">

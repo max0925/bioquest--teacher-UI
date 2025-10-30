@@ -1,115 +1,160 @@
-import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { SparklesIcon, BoxIcon, BarChart3Icon } from "lucide-react";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import PillTabs from "./PillTabs";
+import { BioQuestChat } from "./BioQuestChat";
+import { ChatView } from "./ChatView";
 
 export const CoreToolsSection = () => {
-  const spring = { damping: 18, stiffness: 120, mass: 0.6 };
-
-  const tools = [
-    {
-      icon: SparklesIcon,
-      title: "AI Curriculum Design",
-      description: "Generate lesson plans and multimedia content in seconds.",
-      color: "bg-[#E8F5E9]",
-      iconColor: "text-[#4CAF50]",
-      link: "/teacher/curriculum",
-    },
-    {
-      icon: BoxIcon,
-      title: "AR/VR Lesson Creator",
-      description: "Turn ideas into immersive learning environments.",
-      color: "bg-[#E3F2FD]",
-      iconColor: "text-[#2196F3]",
-      link: "/teacher/ar-vr",
-    },
-    {
-      icon: BarChart3Icon,
-      title: "Quiz & Student Insights",
-      description:
-        "Automatically generate quizzes and visualize learning patterns.",
-      color: "bg-[#F3E5F5]",
-      iconColor: "text-[#9C27B0]",
-      link: "/teacher/quiz",
-    },
+  const tabs = [
+    { id: "curriculum", label: "AI Curriculum Design" },
+    { id: "arvr", label: "AR/VR Creator" },
+    { id: "quiz", label: "Quiz & Insights" },
   ];
 
-  return (
-    // 上移整体位置
-    <section className="mt-8 md:mt-12 mb-16 py-6 bg-transparent">
-      <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 place-items-center">
-        {tools.map((tool, index) => {
-          const Icon = tool.icon;
-          const ref = useRef<HTMLAnchorElement>(null);
-          const rotateX = useMotionValue(0);
-          const rotateY = useMotionValue(0);
-          const scale = useSpring(1, spring);
+  const [active, setActive] = useState<string>("arvr");
+  const [messages, setMessages] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-          const handleMouseMove = (e: React.MouseEvent) => {
-            if (!ref.current) return;
-            const rect = ref.current.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const midX = rect.width / 2;
-            const midY = rect.height / 2;
-            const rotateAmt = 10;
-            rotateX.set(-((y - midY) / midY) * rotateAmt);
-            rotateY.set(((x - midX) / midX) * rotateAmt);
-          };
+  const handleSendMessage = (msg: string) => {
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        role: "user",
+        content: msg,
+        timestamp: new Date(),
+      },
+    ]);
 
-          const handleMouseLeave = () => {
-            rotateX.set(0);
-            rotateY.set(0);
-            scale.set(1);
-          };
+    setIsLoading(true);
 
-          const handleMouseEnter = () => {
-            scale.set(1.06);
-          };
+    setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          role: "assistant",
+          content:
+            "Got it! Here's a sample AR/VR concept generated based on your description (you can also drop photos or lesson PDFs here).",
+          timestamp: new Date(),
+        },
+      ]);
+      setIsLoading(false);
+    }, 1200);
+  };
 
-          return (
-            <motion.a
-              key={index}
-              href={tool.link}
-              ref={ref}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-              onMouseEnter={handleMouseEnter}
-              style={{
-                rotateX,
-                rotateY,
-                scale,
-                transformStyle: "preserve-3d",
+  const Content = () => {
+    switch (active) {
+      // === 1️⃣ Curriculum Design ===
+      case "curriculum":
+        return (
+          <div className="text-center text-[#0F3C4C]/80">
+            <h3 className="text-2xl font-semibold mb-3">
+              AI Curriculum Design
+            </h3>
+            <p className="mb-6">
+              Generate structured lesson plans and multimedia content based on
+              your ideas.
+            </p>
+            <div className="border border-[#0F3C4C]/10 rounded-2xl bg-white/90 shadow-sm">
+              <BioQuestChat />
+            </div>
+          </div>
+        );
+
+      // === 2️⃣ AR/VR Creator ===
+      case "arvr":
+        return (
+          <div className="text-center text-[#0F3C4C]/80">
+            <h3 className="text-2xl font-semibold mb-3">AR/VR Creator</h3>
+            <p className="mb-6 text-[#0F3C4C]/70">
+              Turn your lesson ideas into immersive experiences.
+              <br />
+              💡 You can also drop photos, 3D models, or lesson materials here —
+              the AI will interpret them to help design your virtual classroom.
+            </p>
+
+            {/* Chat Section */}
+            <div
+              className="border border-[#0F3C4C]/10 rounded-2xl overflow-hidden shadow-md"
+              onDrop={(e) => {
+                e.preventDefault();
+                const fileList = e.dataTransfer.files;
+                if (fileList.length > 0) {
+                  const fileNames = Array.from(fileList)
+                    .map((f) => f.name)
+                    .join(", ");
+                  setMessages((prev) => [
+                    ...prev,
+                    {
+                      id: Date.now(),
+                      role: "user",
+                      content: `📎 Uploaded: ${fileNames}`,
+                      timestamp: new Date(),
+                    },
+                  ]);
+                }
               }}
-              transition={{ type: "spring", stiffness: 200, damping: 18 }}
-              className="relative block bg-white rounded-2xl p-8 border border-[#0F3C4C]/10 
-                         shadow-md cursor-pointer transform-gpu perspective-[1000px] 
-                         hover:shadow-[0_15px_40px_rgba(0,179,134,0.18)] 
-                         hover:border-[#00B386]/40 text-center w-[280px] h-[230px]
-                         hover:translate-y-[-6px] transition-all duration-300 ease-out"
+              onDragOver={(e) => e.preventDefault()}
             >
-              {/* 柔光扫过效果 */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-transparent via-white/40 to-transparent opacity-0 rounded-2xl"
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
+              <ChatView
+                messages={messages}
+                isLoading={isLoading}
+                onSendMessage={handleSendMessage}
               />
+            </div>
+          </div>
+        );
 
-              <div
-                className={`w-14 h-14 ${tool.color} rounded-xl flex items-center justify-center mb-4 mx-auto shadow-sm`}
-              >
-                <Icon className={`${tool.iconColor}`} size={28} />
-              </div>
+      // === 3️⃣ Quiz & Insights ===
+      case "quiz":
+        return (
+          <div className="text-center text-[#0F3C4C]/80">
+            <h3 className="text-2xl font-semibold mb-3">Quiz & Insights</h3>
+            <p className="mb-6 text-[#0F3C4C]/70">
+              Generate quizzes, reflections, and learning analytics from any
+              topic or resource.
+            </p>
+            <div className="border border-[#0F3C4C]/10 rounded-2xl overflow-hidden shadow-md">
+              <ChatView
+                messages={messages}
+                isLoading={isLoading}
+                onSendMessage={handleSendMessage}
+              />
+            </div>
+          </div>
+        );
 
-              <h3 className="text-lg font-semibold text-[#0F3C4C] mb-2">
-                {tool.title}
-              </h3>
+      default:
+        return null;
+    }
+  };
 
-              <p className="text-[#0F3C4C]/70 text-sm leading-relaxed mb-4 px-2">
-                {tool.description}
-              </p>
-            </motion.a>
-          );
-        })}
+  return (
+    <section className="mt-10 md:mt-14 mb-20">
+      <div className="max-w-5xl mx-auto px-6 text-center">
+        {/* ✅ Tabs */}
+        <PillTabs
+          items={tabs}
+          activeId={active}
+          onChange={setActive}
+          className="mx-auto"
+        />
+
+        {/* ✅ 动态内容 */}
+        <div className="relative mt-10 min-h-[220px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Content />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

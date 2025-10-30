@@ -9,16 +9,7 @@ export const BioQuestChat = () => {
   return <div className="h-full flex flex-col">
       <div className="flex-1 overflow-y-auto p-6">
         {!hasStarted ? <div className="h-full flex flex-col items-center justify-center text-center">
-            <div className="w-16 h-16 bg-[#00B386]/10 rounded-full flex items-center justify-center mb-4">
-              <SparklesIcon className="text-[#00B386]" size={32} />
-            </div>
-            <h2 className="text-2xl font-semibold text-[#0F3C4C] mb-2">
-              Start Designing Your Lesson
-            </h2>
-            <p className="text-[#0F3C4C]/60 max-w-md">
-              Describe your lesson idea and let AI generate structured,
-              science-backed learning experiences
-            </p>
+      
           </div> : <div className="space-y-6">
             <div className="flex gap-3">
               <div className="w-10 h-10 rounded-full bg-[#0F3C4C] flex items-center justify-center text-white font-medium flex-shrink-0">

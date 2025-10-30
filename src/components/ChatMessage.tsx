@@ -13,8 +13,15 @@ export const ChatMessage = ({
         {isUser ? <UserIcon size={20} /> : <BrainCircuitIcon size={20} />}
       </div>
       <div className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} max-w-[80%]`}>
-        <div className={`px-4 py-2.5 rounded-xl ${isUser ? 'bg-[#1a1a1a] text-[#e0e0e0] border border-[#383838]' : 'bg-[#1a1a1a] border border-[#383838]'}`}>
-          <p className="whitespace-pre-wrap leading-relaxed font-[450] text-[15px]">
+      <div
+  className={`px-4 py-2.5 rounded-xl shadow-sm ${
+    isUser
+      ? 'bg-[#E8F5E9] text-[#0F3C4C] border border-[#00B386]/30 self-end'
+      : 'bg-[#F9FAFB] text-[#0F3C4C] border border-[#E5E7EB]'
+  }`}
+>
+
+        <p className="whitespace-pre-wrap leading-relaxed font-[450] text-[15px] text-[#0F3C4C]">
             {message.content}
           </p>
         </div>

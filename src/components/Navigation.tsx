@@ -1,6 +1,3 @@
-import React from 'react';
-import { BeakerIcon } from 'lucide-react'; // 可删除这一行，如果不再用 BeakerIcon
-
 export const Navigation = () => {
   return (
     <nav className="bg-white/80 backdrop-blur-md border-b border-[#0F3C4C]/10 sticky top-0 z-50">
@@ -21,28 +18,28 @@ export const Navigation = () => {
         {/* 中间导航链接 */}
         <div className="hidden md:flex items-center gap-8">
           <a
-            href="#curriculum"
+            href="#Home"
             className="text-[#0F3C4C]/70 hover:text-[#0F3C4C] transition-colors text-sm font-medium"
           >
-            AI Curriculum Design
+            Home
           </a>
           <a
-            href="#arvr"
+            href="#Students"
             className="text-[#0F3C4C]/70 hover:text-[#0F3C4C] transition-colors text-sm font-medium"
           >
-            AR/VR Creator
-          </a>
-          <a
-            href="#quiz"
-            className="text-[#0F3C4C]/70 hover:text-[#0F3C4C] transition-colors text-sm font-medium"
-          >
-            Quiz & Insights
+            Students Page
           </a>
           <a
             href="#community"
             className="text-[#0F3C4C]/70 hover:text-[#00B386] transition-colors text-sm font-semibold border border-[#00B386]/30 rounded-full px-3 py-1 hover:bg-[#00B386]/10"
           >
             Teacher Community
+          </a>
+          <a
+            href="#Us"
+            className="text-[#0F3C4C]/70 hover:text-[#0F3C4C] transition-colors text-sm font-medium"
+          >
+            About Us
           </a>
         </div>
 

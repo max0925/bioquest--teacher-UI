@@ -98,7 +98,7 @@ const RotatingText = () => {
   return (
     <div className="relative inline-flex items-center justify-center overflow-hidden align-middle z-50">
       {/* 固定绿色背景框 */}
-      <div className="relative px-3 py-1 rounded-md bg-[#00B386] text-white font-bold text-[3rem] md:text-[4rem] w-[7ch] h-[1.2em] flex items-center justify-center shadow-lg">
+      <div className="relative px-3 py-1 rounded-md bg-[#00B386] text-white font-bold text-[3rem] md:text-[4rem] w-[6ch] h-[1.0em] flex items-center justify-center shadow-lg">
         <AnimatePresence mode="wait">
           <motion.span
             key={texts[index]}

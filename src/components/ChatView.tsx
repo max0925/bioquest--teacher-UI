@@ -21,9 +21,9 @@ export const ChatView = ({
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
-  return <div className="flex flex-col h-full bg-[#2b2b2b]">
+  return <div className="flex flex-col h-full bg-white">
       <div className="flex-grow overflow-y-auto p-6 md:p-8" style={{
-      backgroundImage: 'radial-gradient(circle at center, #2f2f2f 0%, #2b2b2b 100%)'
+      backgroundImage: 'radial-gradient(circle at center, #2f2f2f 0%, bg-white 100%)'
     }}>
         <div className="max-w-[800px] mx-auto">
           {messages.map(message => <ChatMessage key={message.id} message={message} />)}
@@ -46,7 +46,7 @@ export const ChatView = ({
           <div ref={messagesEndRef} />
         </div>
       </div>
-      <div className="p-4 md:p-6 bg-[#2b2b2b] border-t border-[#444444]">
+      <div className="p-4 md:p-6 bg-white border-t border-transparent">
         <ChatInput onSendMessage={onSendMessage} />
       </div>
     </div>;
